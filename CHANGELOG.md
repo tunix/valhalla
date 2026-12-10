@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2](https://github.com/tunix/valhalla/compare/v1.7.1...v1.7.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate resvg to 0.51 ([#122](https://github.com/tunix/valhalla/issues/122)) ([57f4585](https://github.com/tunix/valhalla/commit/57f4585e83ba82436b0b5a724407f21189db4e06))
+
 ## [1.7.1](https://github.com/tunix/valhalla/compare/v1.7.0...v1.7.1) (2026-11-22)
 
 
