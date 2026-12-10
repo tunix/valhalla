@@ -47,13 +47,17 @@ const MAX_EDGE: u32 = 8192;
 /// intrinsic size is used. The rendering never exceeds [`MAX_EDGE`] on
 /// either side.
 pub fn rasterize_svg(data: &[u8], target: Option<(u32, u32)>) -> Result<DynamicImage, String> {
-    let mut fontdb = usvg::fontdb::Database::new();
-    fontdb.load_system_fonts();
-    let opt = usvg::Options {
-        fontdb: std::sync::Arc::new(fontdb),
-        ..usvg::Options::default()
+    // Since 0.51 fonts come through a `FontResolver` (`FontdbResolver`
+    // wraps fontdb; `.system()` loads system fonts lazily) passed inside
+    // a `Resolvers` struct as the third `from_data` argument.
+    let opt = usvg::Options::default();
+    let font = usvg::FontdbResolver::system();
+    let resolvers = usvg::Resolvers {
+        font: &font,
+        ..usvg::Resolvers::default()
     };
-    let tree = usvg::Tree::from_data(data, &opt).map_err(|e| format!("svg parse failed: {e}"))?;
+    let tree = usvg::Tree::from_data(data, &opt, &resolvers)
+        .map_err(|e| format!("svg parse failed: {e}"))?;
     let size = tree.size();
     let (iw, ih) = (size.width(), size.height());
     if iw <= 0.0 || ih <= 0.0 {
