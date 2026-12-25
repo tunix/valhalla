@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.3](https://github.com/tunix/valhalla/compare/v1.7.2...v1.7.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** use valid weekly Renovate schedule ([#135](https://github.com/tunix/valhalla/issues/135)) ([8b52ecb](https://github.com/tunix/valhalla/commit/8b52ecb8d0b7b83fe3d01a326ce09fc559a45ef0)), refs [#134](https://github.com/tunix/valhalla/issues/134)
+
 ## [1.7.2](https://github.com/tunix/valhalla/compare/v1.7.1...v1.7.2) (2026-12-10)
 
 
