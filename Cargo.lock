@@ -3394,7 +3394,7 @@ dependencies = [
 
 [[package]]
 name = "valhalla"
-version = "1.7.2"
+version = "1.7.3"
 dependencies = [
  "ashpd",
  "async-channel",
